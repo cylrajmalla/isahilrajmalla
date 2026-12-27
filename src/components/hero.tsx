@@ -46,7 +46,7 @@ export function Hero() {
               </div>
               <div className="flex items-center justify-between border-b border-white/10 pb-3">
                 <span>Leadership</span>
-                <span className="font-medium text-white">HR + Entrepreneurship</span>
+                <span className="font-medium text-white">HR + Pioneering</span>
               </div>
               <div className="flex items-center justify-between">
                 <span>Location</span>

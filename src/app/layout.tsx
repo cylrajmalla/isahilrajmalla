@@ -20,16 +20,16 @@ const display = Cormorant_Garamond({
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.sahilrajmalla.com.np"),
-  title: "Sahil Raj Malla | HR Leader, People & Culture & Entrepreneur",
+  title: "Sahil Raj Malla | HR Leader, People & Culture & Pioneer",
   description:
-    "Sahil Raj Malla is an HR leader and entrepreneur specializing in talent acquisition, people operations, employee experience, organizational development and business leadership.",
+    "Sahil Raj Malla is an HR leader and pioneer specializing in talent acquisition, people operations, employee experience, organizational development and business leadership.",
   alternates: {
     canonical: "/",
   },
   openGraph: {
-    title: "Sahil Raj Malla | HR Leader, People & Culture & Entrepreneur",
+    title: "Sahil Raj Malla | HR Leader, People & Culture & Pioneer",
     description:
-      "Sahil Raj Malla is an HR leader and entrepreneur specializing in talent acquisition, people operations, employee experience, organizational development and business leadership.",
+      "Sahil Raj Malla is an HR leader and pioneer specializing in talent acquisition, people operations, employee experience, organizational development and business leadership.",
     url: "https://www.sahilrajmalla.com.np",
     siteName: "Sahil Raj Malla",
     type: "website",
@@ -44,9 +44,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Sahil Raj Malla | HR Leader, People & Culture & Entrepreneur",
+    title: "Sahil Raj Malla | HR Leader, People & Culture & Pioneer",
     description:
-      "HR leader and entrepreneur specializing in talent acquisition, people operations, employee experience, organizational development and business leadership.",
+      "HR leader and pioneer specializing in talent acquisition, people operations, employee experience, organizational development and business leadership.",
     images: ["/og-image.png"],
   },
   icons: {

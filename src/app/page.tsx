@@ -16,9 +16,9 @@ const structuredData = {
   "@context": "https://schema.org",
   "@type": "Person",
   name: "Sahil Raj Malla",
-  jobTitle: "HR Leader, People & Culture, Talent Acquisition, Entrepreneur",
+  jobTitle: "HR Leader, People & Culture, Talent Acquisition, Pioneer",
   description:
-    "HR leader and entrepreneur specializing in talent acquisition, people operations, employee experience, organizational development and business leadership.",
+    "HR leader and pioneer specializing in talent acquisition, people operations, employee experience, organizational development and business leadership.",
   url: "https://www.sahilrajmalla.com.np",
   image: "https://www.sahilrajmalla.com.np/portrait.png",
   email: "mailto:sahilrajmalla@gmail.com",
@@ -89,7 +89,7 @@ export default function Home() {
                     Positioning
                   </p>
                   <p className="mt-5 font-[family-name:var(--font-display)] text-3xl font-semibold tracking-[-0.03em] text-white">
-                    People and business leader at the intersection of HR, technology, and entrepreneurship.
+                    People and business leader at the intersection of HR, technology, and pioneering.
                   </p>
                 </div>
               </Reveal>
@@ -153,9 +153,9 @@ export default function Home() {
           <section id="entrepreneurship" className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8">
             <Reveal>
               <SectionHeading
-                eyebrow="Entrepreneurship"
+                eyebrow="Pioneering"
                 title="Beyond HR: Building Businesses as a Pioneer"
-                description="My entrepreneurial journey has allowed me to experience organizations from the other side of the table — as a founder, business owner, co-founder and advisor. I have taken a pioneer mindset, building ideas with strategy, commercial thinking and execution while learning how teams form around vision. These experiences have strengthened my understanding of leadership, risk and long-term business building."
+                description="My pioneering journey has allowed me to experience organizations from the other side of the table — as a founder, business owner, co-founder and advisor. I have taken a pioneer mindset, building ideas with strategy, commercial thinking and execution while learning how teams form around vision. These experiences have strengthened my understanding of leadership, risk and long-term business building."
               />
             </Reveal>
 
@@ -259,7 +259,7 @@ export default function Home() {
               <Reveal delay={140}>
                 <div className="lift-card panel rounded-3xl p-8">
                   <p className="text-xs font-semibold uppercase tracking-[0.26em] text-[#C7A15A]">
-                    Entrepreneur
+                    Pioneer
                   </p>
                   <ul className="mt-5 space-y-3 text-lg text-zinc-200">
                     {profile.differentiator.entrepreneur.map((item) => (
@@ -272,7 +272,7 @@ export default function Home() {
 
             <Reveal>
               <p className="mx-auto mt-10 max-w-3xl text-center text-lg leading-8 text-zinc-300">
-                I bring an uncommon combination of people leadership and entrepreneurial perspective to organizational challenges.
+                I bring an uncommon combination of people leadership and pioneering perspective to organizational challenges.
               </p>
             </Reveal>
           </section>
@@ -403,7 +403,7 @@ export default function Home() {
                   </div>
 
                   <div className="space-y-5 text-base text-zinc-200">
-                    <p className="font-medium text-white">Entrepreneurial websites</p>
+                    <p className="font-medium text-white">Pioneer websites</p>
                     <div className="space-y-3">
                       <a
                         href={profile.contact.goodAsGold}

@@ -47,20 +47,20 @@ export type EducationItem = {
 
 export const profile = {
   name: "Sahil Raj Malla",
-  headline: "HR Leader | People & Culture | Talent Acquisition | Entrepreneur",
+  headline: "HR Leader | People & Culture | Talent Acquisition | Pioneer",
   subheadline: "Building High-Performing Teams, Businesses & Ideas",
   intro:
     "I build high-performing teams, strengthen people systems, and turn ideas into businesses.",
   overview:
-    "With 7+ years of professional experience across HR, recruitment, talent acquisition, employee engagement and organizational development, I combine people leadership with hands-on entrepreneurial experience across technology, trade and business ventures.",
+    "With 7+ years of professional experience across HR, recruitment, talent acquisition, employee engagement and organizational development, I combine people leadership with hands-on pioneering experience across technology, trade and business ventures.",
   summary:
-    "Sahil Raj Malla is an HR professional and entrepreneur with 7+ years of experience in recruitment, talent acquisition, employee engagement, HR operations and organizational development. He has worked extensively with technology recruitment and has recruited for a wide range of technical and non-technical positions. His career has also involved leading HR, recruitment and operations teams, developing employee experience initiatives, implementing AI-assisted hiring approaches, coordinating recruitment processes, managing performance reviews, and supporting organizational growth. Alongside his HR career, Sahil has founded, co-founded and advised businesses across technology, AI, cybersecurity, trade and other ventures. This combination gives him a perspective that goes beyond traditional HR: he understands the employee, the organization, and the business owner. As a pioneer-minded builder, he brings a practical entrepreneurial lens to how teams, systems and ideas are shaped.",
+    "Sahil Raj Malla is an HR professional and pioneer with 7+ years of experience in recruitment, talent acquisition, employee engagement, HR operations and organizational development. He has worked extensively with technology recruitment and has recruited for a wide range of technical and non-technical positions. His career has also involved leading HR, recruitment and operations teams, developing employee experience initiatives, implementing AI-assisted hiring approaches, coordinating recruitment processes, managing performance reviews, and supporting organizational growth. Alongside his HR career, Sahil has founded, co-founded and advised businesses across technology, AI, cybersecurity, trade and other ventures. This combination gives him a perspective that goes beyond traditional HR: he understands the employee, the organization, and the business owner. As a pioneer-minded builder, he brings a practical pioneering lens to how teams, systems and ideas are shaped.",
   navItems: [
     { label: "Home", href: "#home" },
     { label: "About", href: "#about" },
     { label: "Journey", href: "#journey" },
     { label: "HR Leadership", href: "#hr-leadership" },
-    { label: "Entrepreneurship", href: "#entrepreneurship" },
+    { label: "Pioneering", href: "#entrepreneurship" },
     { label: "Expertise", href: "#expertise" },
     { label: "Contact", href: "#contact" },
   ] as NavItem[],
@@ -319,7 +319,7 @@ export const profile = {
       period: "November 2025 – Present",
       summary:
         "Founder exploring practical applications of artificial intelligence and technology to solve business problems.",
-      highlights: ["Artificial Intelligence", "AI solutions", "Technology entrepreneurship"],
+      highlights: ["Artificial Intelligence", "AI solutions", "Technology pioneering"],
     },
     {
       company: "HamroNiwas",
@@ -361,7 +361,7 @@ export const profile = {
       role: "Founder",
       year: "November 2025",
       category: "Artificial Intelligence | Technology",
-      description: "An AI-focused entrepreneurial venture exploring practical solutions for businesses and digital transformation.",
+      description: "An AI-focused pioneering venture exploring practical solutions for businesses and digital transformation.",
       website: "https://www.laskus.ai",
       accent: "slate",
     },
