@@ -23,18 +23,33 @@ export function Reveal({ children, className = "", delay = 0 }: RevealProps) {
 
     node.classList.add("reveal-ready");
 
+    const show = () => node.classList.add("is-visible");
+
     const observer = new IntersectionObserver(
       ([entry]) => {
         if (entry?.isIntersecting) {
-          node.classList.add("is-visible");
+          show();
           observer.disconnect();
         }
       },
-      { threshold: 0.14, rootMargin: "0px 0px -8% 0px" },
+      // threshold 0 so tall sections still reveal as soon as any part enters view
+      { threshold: 0, rootMargin: "0px 0px -4% 0px" },
     );
 
     observer.observe(node);
-    return () => observer.disconnect();
+
+    // If this block is already on screen and the observer misses it, show it anyway.
+    const fallback = window.setTimeout(() => {
+      const rect = node.getBoundingClientRect();
+      if (rect.top < window.innerHeight + 80 && rect.bottom > 0) {
+        show();
+      }
+    }, 900);
+
+    return () => {
+      observer.disconnect();
+      window.clearTimeout(fallback);
+    };
   }, []);
 
   const style = delay ? ({ transitionDelay: `${delay}ms` } as CSSProperties) : undefined;

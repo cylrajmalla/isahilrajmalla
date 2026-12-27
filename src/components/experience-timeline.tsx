@@ -1,3 +1,4 @@
+import { Reveal } from "@/components/reveal";
 import type { ExperienceItem } from "@/data/profile";
 
 type ExperienceTimelineProps = {
@@ -15,8 +16,8 @@ export function ExperienceTimeline({ items, title, compact = false }: Experience
         {items.map((item, index) => {
           const alignRight = index % 2 === 1;
           return (
+            <Reveal key={`${item.company}-${item.role}-${item.period}`} delay={index * 80}>
             <article
-              key={`${item.company}-${item.role}-${item.period}`}
               className="relative pl-12 md:pl-0"
             >
               <div className="timeline-dot absolute left-0 top-3 flex h-6 w-6 items-center justify-center rounded-full border border-[#C7A15A] bg-[#121212] md:left-1/2 md:-translate-x-1/2" />
@@ -57,6 +58,7 @@ export function ExperienceTimeline({ items, title, compact = false }: Experience
                 </div>
               </div>
             </article>
+            </Reveal>
           );
         })}
       </div>

@@ -52,38 +52,40 @@ export function Hero() {
           </div>
         </div>
 
-        <TiltCard className="hero-panel">
-          <div className="panel shine-border relative overflow-hidden rounded-[2rem] p-6">
-            <div className="mb-6 flex items-center justify-between gap-4">
-              <div className="monogram-frame">
-                <BrandMark size={92} className="rounded-2xl" />
+        <div className="hero-panel">
+          <TiltCard>
+            <div className="lift-card panel shine-border relative overflow-hidden rounded-[2rem] p-6">
+              <div className="mb-6 flex items-center gap-4">
+                <div className="monogram-frame">
+                  <BrandMark size={92} className="rounded-2xl" />
+                </div>
+                <p className="text-xs font-semibold uppercase tracking-[0.28em] text-[#D9BC73]">
+                  Executive Profile
+                </p>
               </div>
-              <p className="max-w-[9rem] text-right text-xs font-semibold uppercase tracking-[0.28em] text-[#D9BC73]">
-                Executive Profile
-              </p>
-            </div>
-            <div className="rounded-[1.5rem] border border-white/10 bg-[#0d0c0b] p-6">
-              <div className="space-y-5 text-sm text-zinc-300">
-                <div className="flex items-center justify-between border-b border-white/10 pb-3">
-                  <span>Focus</span>
-                  <span className="font-medium text-white">People & Business</span>
-                </div>
-                <div className="flex items-center justify-between border-b border-white/10 pb-3">
-                  <span>Experience</span>
-                  <span className="font-medium text-white">7+ years</span>
-                </div>
-                <div className="flex items-center justify-between border-b border-white/10 pb-3">
-                  <span>Leadership</span>
-                  <span className="font-medium text-white">HR + Entrepreneurship</span>
-                </div>
-                <div className="flex items-center justify-between">
-                  <span>Location</span>
-                  <span className="font-medium text-white">Kathmandu, Nepal</span>
+              <div className="rounded-[1.5rem] border border-white/10 bg-[#0d0c0b] p-6">
+                <div className="space-y-5 text-sm text-zinc-300">
+                  <div className="flex items-center justify-between border-b border-white/10 pb-3">
+                    <span>Focus</span>
+                    <span className="font-medium text-white">People & Business</span>
+                  </div>
+                  <div className="flex items-center justify-between border-b border-white/10 pb-3">
+                    <span>Experience</span>
+                    <span className="font-medium text-white">7+ years</span>
+                  </div>
+                  <div className="flex items-center justify-between border-b border-white/10 pb-3">
+                    <span>Leadership</span>
+                    <span className="font-medium text-white">HR + Entrepreneurship</span>
+                  </div>
+                  <div className="flex items-center justify-between">
+                    <span>Location</span>
+                    <span className="font-medium text-white">Kathmandu, Nepal</span>
+                  </div>
                 </div>
               </div>
             </div>
-          </div>
-        </TiltCard>
+          </TiltCard>
+        </div>
       </div>
     </section>
   );

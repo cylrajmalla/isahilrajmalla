@@ -97,9 +97,7 @@ export default function Home() {
             </Reveal>
 
             <div className="mt-12">
-              <Reveal>
-                <ExperienceTimeline items={profile.experiences} />
-              </Reveal>
+              <ExperienceTimeline items={profile.experiences} />
             </div>
           </section>
 
@@ -139,9 +137,7 @@ export default function Home() {
             </Reveal>
 
             <div className="mt-12">
-              <Reveal>
-                <ExperienceTimeline items={profile.earlierExperience} compact />
-              </Reveal>
+              <ExperienceTimeline items={profile.earlierExperience} compact />
             </div>
           </section>
 
@@ -281,9 +277,7 @@ export default function Home() {
             </Reveal>
 
             <div className="mt-12">
-              <Reveal>
-                <SkillsGrid groups={profile.skills} />
-              </Reveal>
+              <SkillsGrid groups={profile.skills} />
             </div>
           </section>
 
