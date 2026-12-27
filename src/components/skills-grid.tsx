@@ -8,7 +8,7 @@ export function SkillsGrid({ groups }: SkillsGridProps) {
   return (
     <div className="grid gap-6 md:grid-cols-2 xl:grid-cols-3">
       {groups.map((group) => (
-        <div key={group.title} className="rounded-2xl border border-white/10 bg-[#0f0f0f] p-6">
+        <div key={group.title} className="lift-card panel rounded-2xl p-6">
           <h3 className="text-xl font-semibold text-white">{group.title}</h3>
           <ul className="mt-4 space-y-3">
             {group.items.map((item) => (
