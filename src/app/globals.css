@@ -270,6 +270,23 @@ img {
   animation: fadeUp 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
+@media (min-width: 1024px) {
+  .hero-identity {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .hero-panel {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+  }
+
+  .hero-details {
+    grid-column: 1;
+    grid-row: 2;
+  }
+}
+
 .hero-kicker { animation-delay: 0.05s; }
 .hero-title { animation-delay: 0.16s; }
 .hero-role { animation-delay: 0.28s; }
@@ -307,29 +324,31 @@ img {
   }
 }
 
-.monogram-frame {
+.portrait-showcase {
   position: relative;
   display: grid;
   place-items: center;
-  width: 8.5rem;
-  height: 8.5rem;
-  border-radius: 1.6rem;
-  border: 1px solid rgba(199, 161, 90, 0.35);
-  background: radial-gradient(circle at 30% 20%, rgba(199, 161, 90, 0.16), rgba(10, 10, 9, 0.9));
-  box-shadow: var(--shadow), inset 0 0 0 1px rgba(255, 255, 255, 0.04);
-  animation: floatSlow 7s ease-in-out infinite;
+  padding: 0.5rem;
 }
 
-.monogram-frame::before {
-  content: "";
+.portrait-glow {
   position: absolute;
-  inset: -1px;
-  border-radius: inherit;
-  padding: 1px;
-  background: linear-gradient(140deg, rgba(244, 230, 179, 0.7), transparent 40%, rgba(199, 161, 90, 0.5));
-  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-  mask-composite: exclude;
-  animation: borderSpin 8s linear infinite;
+  width: min(72vw, 22rem);
+  height: min(72vw, 22rem);
+  border-radius: 999px;
+  background: radial-gradient(circle, rgba(232, 196, 112, 0.28), rgba(199, 161, 90, 0.08) 46%, transparent 70%);
+  filter: blur(8px);
+  animation: pulseGlow 5.5s ease-in-out infinite;
+}
+
+.portrait-hero-image {
+  position: relative;
+  z-index: 1;
+  width: min(72vw, 21.5rem);
+  height: min(72vw, 21.5rem);
+  border-radius: 999px;
+  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.45), 0 0 0 1px rgba(199, 161, 90, 0.28);
+  animation: floatSlow 7s ease-in-out infinite;
 }
 
 .panel {
@@ -452,9 +471,9 @@ img {
   50% { box-shadow: 0 0 0 10px rgba(199, 161, 90, 0.05); }
 }
 
-@keyframes borderSpin {
-  from { filter: hue-rotate(0deg); }
-  to { filter: hue-rotate(18deg); }
+@keyframes pulseGlow {
+  0%, 100% { opacity: 0.7; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.04); }
 }
 
 @keyframes menuIn {

@@ -53,7 +53,7 @@ export function Navbar() {
     <header className={`nav-shell ${scrolled ? "is-scrolled" : ""}`}>
       <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-3.5 sm:px-6 lg:px-8">
         <Link href="#home" className="flex items-center gap-3" onClick={() => setOpen(false)}>
-          <BrandMark size={38} />
+          <BrandMark size={42} className="ring-1 ring-[#C7A15A]/40" />
           <span className="text-xs font-semibold uppercase tracking-[0.24em] text-white sm:text-sm">
             {profile.name}
           </span>
@@ -95,6 +95,13 @@ export function Navbar() {
 
       {open ? (
         <div id="mobile-nav" className="mobile-panel border-t border-white/10 bg-[#0b0a09]/95 px-4 py-5 lg:hidden">
+          <div className="mb-4 flex items-center gap-3 px-3">
+            <BrandMark size={52} alt="Illustrated portrait of Sahil Raj Malla" className="ring-1 ring-[#C7A15A]/40" />
+            <div>
+              <p className="text-sm font-semibold uppercase tracking-[0.18em] text-white">{profile.name}</p>
+              <p className="mt-1 text-xs text-zinc-400">{profile.headline}</p>
+            </div>
+          </div>
           <nav aria-label="Mobile navigation" className="flex flex-col gap-2">
             {profile.navItems.map((item) => (
               <Link

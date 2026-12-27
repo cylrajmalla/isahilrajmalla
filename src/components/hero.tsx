@@ -4,9 +4,9 @@ import { profile } from "@/data/profile";
 
 export function Hero() {
   return (
-    <section className="mx-auto max-w-7xl px-4 pb-20 pt-14 sm:px-6 lg:px-8 lg:pb-28 lg:pt-20">
-      <div className="grid items-center gap-12 lg:grid-cols-[1.25fr_0.85fr]">
-        <div>
+    <section className="mx-auto max-w-7xl px-4 pb-20 pt-12 sm:px-6 lg:px-8 lg:pb-28 lg:pt-16">
+      <div className="hero-grid grid items-center gap-10 lg:grid-cols-[1.15fr_0.85fr] lg:gap-12">
+        <div className="hero-identity">
           <p className="hero-kicker text-xs font-semibold uppercase tracking-[0.32em] text-[#D9BC73]">
             {profile.subheadline}
           </p>
@@ -16,7 +16,48 @@ export function Hero() {
           <p className="hero-role mt-5 text-xl font-medium text-[#E7D7A3] sm:text-2xl">
             {profile.headline}
           </p>
-          <p className="hero-copy mt-6 max-w-2xl text-lg leading-8 text-zinc-300">
+        </div>
+
+        <div className="hero-panel">
+          <TiltCard>
+            <div className="portrait-showcase">
+              <div className="portrait-glow" aria-hidden="true" />
+              <BrandMark
+                size={512}
+                priority
+                alt="Illustrated portrait of Sahil Raj Malla"
+                className="portrait-hero-image"
+              />
+            </div>
+          </TiltCard>
+
+          <div className="lift-card panel mt-6 rounded-[1.6rem] p-6">
+            <p className="text-xs font-semibold uppercase tracking-[0.28em] text-[#D9BC73]">
+              Executive Profile
+            </p>
+            <div className="mt-5 space-y-4 text-sm text-zinc-300">
+              <div className="flex items-center justify-between border-b border-white/10 pb-3">
+                <span>Focus</span>
+                <span className="font-medium text-white">People & Business</span>
+              </div>
+              <div className="flex items-center justify-between border-b border-white/10 pb-3">
+                <span>Experience</span>
+                <span className="font-medium text-white">7+ years</span>
+              </div>
+              <div className="flex items-center justify-between border-b border-white/10 pb-3">
+                <span>Leadership</span>
+                <span className="font-medium text-white">HR + Entrepreneurship</span>
+              </div>
+              <div className="flex items-center justify-between">
+                <span>Location</span>
+                <span className="font-medium text-white">Kathmandu, Nepal</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div className="hero-details">
+          <p className="hero-copy max-w-2xl text-lg leading-8 text-zinc-300">
             {profile.intro}
           </p>
           <p className="hero-copy mt-4 max-w-2xl text-base leading-7 text-zinc-400">
@@ -50,41 +91,6 @@ export function Hero() {
               </a>
             ))}
           </div>
-        </div>
-
-        <div className="hero-panel">
-          <TiltCard>
-            <div className="lift-card panel shine-border relative overflow-hidden rounded-[2rem] p-6">
-              <div className="mb-6 flex items-center gap-4">
-                <div className="monogram-frame">
-                  <BrandMark size={92} className="rounded-2xl" />
-                </div>
-                <p className="text-xs font-semibold uppercase tracking-[0.28em] text-[#D9BC73]">
-                  Executive Profile
-                </p>
-              </div>
-              <div className="rounded-[1.5rem] border border-white/10 bg-[#0d0c0b] p-6">
-                <div className="space-y-5 text-sm text-zinc-300">
-                  <div className="flex items-center justify-between border-b border-white/10 pb-3">
-                    <span>Focus</span>
-                    <span className="font-medium text-white">People & Business</span>
-                  </div>
-                  <div className="flex items-center justify-between border-b border-white/10 pb-3">
-                    <span>Experience</span>
-                    <span className="font-medium text-white">7+ years</span>
-                  </div>
-                  <div className="flex items-center justify-between border-b border-white/10 pb-3">
-                    <span>Leadership</span>
-                    <span className="font-medium text-white">HR + Entrepreneurship</span>
-                  </div>
-                  <div className="flex items-center justify-between">
-                    <span>Location</span>
-                    <span className="font-medium text-white">Kathmandu, Nepal</span>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </TiltCard>
         </div>
       </div>
     </section>

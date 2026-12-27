@@ -9,7 +9,7 @@ export function Footer() {
       <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
         <div className="flex flex-col gap-8 md:flex-row md:items-center md:justify-between">
           <div className="flex items-start gap-4">
-            <BrandMark size={44} />
+            <BrandMark size={64} alt="Illustrated portrait of Sahil Raj Malla" className="ring-1 ring-[#C7A15A]/35" />
             <div>
               <p className="text-sm font-semibold uppercase tracking-[0.22em] text-[#D9BC73]">
                 {profile.name}

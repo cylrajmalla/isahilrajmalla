@@ -1,5 +1,6 @@
 import { AchievementStats } from "@/components/achievement-stats";
 import { AmbientBackground } from "@/components/ambient-background";
+import { BrandMark } from "@/components/brand-mark";
 import { ExperienceTimeline } from "@/components/experience-timeline";
 import { Footer } from "@/components/footer";
 import { Hero } from "@/components/hero";
@@ -19,6 +20,7 @@ const structuredData = {
   description:
     "HR leader and entrepreneur specializing in talent acquisition, people operations, employee experience, organizational development and business leadership.",
   url: "https://www.sahilrajmalla.com.np",
+  image: "https://www.sahilrajmalla.com.np/portrait.png",
   email: "mailto:sahilrajmalla@gmail.com",
   telephone: "+977-9801260669",
   address: {
@@ -76,6 +78,13 @@ export default function Home() {
 
               <Reveal delay={120}>
                 <div className="lift-card rounded-3xl border border-[#C7A15A]/20 bg-[#11100e] p-8">
+                  <div className="mb-6 flex justify-center lg:justify-start">
+                    <BrandMark
+                      size={112}
+                      alt="Illustrated portrait of Sahil Raj Malla"
+                      className="ring-1 ring-[#C7A15A]/35"
+                    />
+                  </div>
                   <p className="text-xs font-semibold uppercase tracking-[0.26em] text-[#C7A15A]">
                     Positioning
                   </p>

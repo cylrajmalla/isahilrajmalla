@@ -33,12 +33,21 @@ export const metadata: Metadata = {
     url: "https://www.sahilrajmalla.com.np",
     siteName: "Sahil Raj Malla",
     type: "website",
+    images: [
+      {
+        url: "/og-image.png",
+        width: 1200,
+        height: 630,
+        alt: "Illustrated portrait of Sahil Raj Malla",
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
     title: "Sahil Raj Malla | HR Leader, People & Culture & Entrepreneur",
     description:
       "HR leader and entrepreneur specializing in talent acquisition, people operations, employee experience, organizational development and business leadership.",
+    images: ["/og-image.png"],
   },
   icons: {
     icon: [
