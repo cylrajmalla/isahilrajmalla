@@ -404,7 +404,7 @@ export const profile = {
       institution: "Golden Gate University",
       program: "Doctorate in Business Administration — Research & Development Management",
       period: "2026",
-      note: "Current program focus in research and development management; no completion claim made.",
+      note: "The program focuses on research and development management.",
     },
     {
       institution: "Chartered Institute of Management Accountants (CIMA)",

@@ -1,12 +1,14 @@
 import Link from "next/link";
 
 import { BrandMark } from "@/components/brand-mark";
+import { Reveal } from "@/components/reveal";
 import { profile } from "@/data/profile";
 
 export function Footer() {
   return (
     <footer className="border-t border-white/10 bg-[#080807]/80">
-      <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
+      <Reveal>
+        <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
         <div className="flex flex-col gap-8 md:flex-row md:items-center md:justify-between">
           <div className="flex items-start gap-4">
             <BrandMark size={64} alt="Illustrated portrait of Sahil Raj Malla" className="ring-1 ring-[#C7A15A]/35" />
@@ -48,6 +50,7 @@ export function Footer() {
           © 2026 {profile.name}. Built for people, culture and business leadership.
         </p>
       </div>
+      </Reveal>
     </footer>
   );
 }

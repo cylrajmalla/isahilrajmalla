@@ -11,8 +11,13 @@ export function Hero() {
             {profile.subheadline}
           </p>
           <h1 className="hero-title mt-6 max-w-4xl font-[family-name:var(--font-display)] text-5xl font-semibold tracking-[-0.04em] text-white sm:text-6xl lg:text-8xl">
-            <span>{profile.name}</span>
+            {profile.name.split(" ").map((word, index) => (
+              <span key={word} className="hero-word" style={{ animationDelay: `${0.12 + index * 0.12}s` }}>
+                {word}
+              </span>
+            ))}
           </h1>
+          <span className="hero-rule" aria-hidden="true" />
           <p className="hero-role mt-5 text-xl font-medium text-[#E7D7A3] sm:text-2xl">
             {profile.headline}
           </p>
@@ -31,24 +36,24 @@ export function Hero() {
             </div>
           </TiltCard>
 
-          <div className="lift-card panel mt-6 rounded-[1.6rem] p-6">
+          <div className="hero-profile lift-card panel mt-6 rounded-[1.6rem] p-6">
             <p className="text-xs font-semibold uppercase tracking-[0.28em] text-[#D9BC73]">
               Executive Profile
             </p>
             <dl className="mt-5 space-y-4 text-sm text-zinc-300">
-              <div className="flex items-center justify-between border-b border-white/10 pb-3">
+              <div className="hero-profile-row flex items-center justify-between border-b border-white/10 pb-3">
                 <dt>Focus</dt>
                 <dd className="font-medium text-white">People & Business</dd>
               </div>
-              <div className="flex items-center justify-between border-b border-white/10 pb-3">
+              <div className="hero-profile-row flex items-center justify-between border-b border-white/10 pb-3">
                 <dt>Experience</dt>
                 <dd className="font-medium text-white">7+ years</dd>
               </div>
-              <div className="flex items-center justify-between border-b border-white/10 pb-3">
+              <div className="hero-profile-row flex items-center justify-between border-b border-white/10 pb-3">
                 <dt>Leadership</dt>
                 <dd className="font-medium text-white">HR + Pioneering</dd>
               </div>
-              <div className="flex items-center justify-between">
+              <div className="hero-profile-row flex items-center justify-between">
                 <dt>Location</dt>
                 <dd className="font-medium text-white">Kathmandu, Nepal</dd>
               </div>

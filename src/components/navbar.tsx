@@ -73,7 +73,7 @@ export function Navbar() {
   }, [open]);
 
   return (
-    <header className={`nav-shell ${scrolled ? "is-scrolled" : ""}`}>
+    <header className={`nav-shell nav-enter ${scrolled ? "is-scrolled" : ""}`}>
       <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-3.5 sm:px-6 lg:px-8">
         <Link href="#home" className="flex min-h-11 items-center gap-3" onClick={() => setOpen(false)}>
           <BrandMark size={42} alt="Illustrated portrait of Sahil Raj Malla" className="ring-1 ring-[#C7A15A]/40" />

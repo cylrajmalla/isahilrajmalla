@@ -119,7 +119,7 @@ export default function Home() {
             </Reveal>
 
             <div className="mt-12 grid gap-8 lg:grid-cols-[1.1fr_0.9fr]">
-              <Reveal>
+              <Reveal variant="left">
                 <div className="lift-card panel h-full rounded-3xl p-8">
                   <p className="text-lg leading-8 text-zinc-200">{profile.summary}</p>
                   <p className="mt-6 text-xl font-medium leading-8 text-[#F4E6B3]">
@@ -128,7 +128,7 @@ export default function Home() {
                 </div>
               </Reveal>
 
-              <Reveal delay={120}>
+              <Reveal delay={120} variant="right">
                 <div className="lift-card flex h-full flex-col justify-center rounded-3xl border border-[#C7A15A]/20 bg-[#11100e] p-8">
                   <div className="mb-6 flex justify-center lg:justify-start">
                     <BrandMark
@@ -287,7 +287,7 @@ export default function Home() {
             </Reveal>
 
             <div className="mt-12 grid gap-6 lg:grid-cols-[1fr_180px_1fr] lg:items-center">
-              <Reveal>
+              <Reveal variant="left">
                 <div className="lift-card panel rounded-3xl p-8">
                   <p className="text-xs font-semibold uppercase tracking-[0.26em] text-[#C7A15A]">
                     HR Leader
@@ -300,7 +300,7 @@ export default function Home() {
                 </div>
               </Reveal>
 
-              <Reveal delay={80}>
+              <Reveal delay={80} variant="scale">
                 <div className="flex items-center justify-center">
                   <div className="rounded-full border border-[#C7A15A]/60 bg-[#C7A15A]/10 px-6 py-4 text-center text-xl font-semibold text-[#F4E6B3]">
                     Sahil Raj Malla
@@ -308,7 +308,7 @@ export default function Home() {
                 </div>
               </Reveal>
 
-              <Reveal delay={140}>
+              <Reveal delay={140} variant="right">
                 <div className="lift-card panel rounded-3xl p-8">
                   <p className="text-xs font-semibold uppercase tracking-[0.26em] text-[#C7A15A]">
                     Pioneer
