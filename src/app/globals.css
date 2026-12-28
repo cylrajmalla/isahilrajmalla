@@ -64,6 +64,7 @@ img {
   border-radius: 999px;
   background: var(--gold);
   color: #111;
+  min-height: 2.75rem;
   padding: 0.6rem 1rem;
   font-size: 0.875rem;
   font-weight: 600;
@@ -386,13 +387,178 @@ img {
   background: rgba(199, 161, 90, 0.16);
 }
 
-.timeline-line {
-  background: linear-gradient(180deg, #c7a15a, rgba(255, 255, 255, 0.18), transparent);
+.timeline {
+  position: relative;
+  display: grid;
+  gap: 1.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.timeline-item {
+  position: relative;
+}
+
+.timeline-card {
+  display: grid;
+  gap: 1rem;
+  border-radius: 1.5rem;
+  padding: 1.25rem;
+}
+
+.timeline-card.is-compact {
+  padding: 1.15rem;
+}
+
+.timeline-meta {
+  order: 2;
+}
+
+.timeline-period {
+  color: #f4e6b3;
+  font-size: 0.92rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.timeline-location {
+  margin-top: 0.25rem;
+  color: #c9c2b4;
+  font-size: 0.875rem;
+}
+
+.timeline-marker {
+  display: none;
+}
+
+.timeline-body {
+  order: 3;
 }
 
 .timeline-dot {
+  position: relative;
+  z-index: 1;
+  display: block;
+  width: 0.9rem;
+  height: 0.9rem;
+  border-radius: 999px;
+  border: 1px solid #c7a15a;
+  background: #121212;
   box-shadow: 0 0 0 6px rgba(199, 161, 90, 0.12);
   animation: pulseDot 2.8s ease-in-out infinite;
+}
+
+.contact-card {
+  display: block;
+  min-height: 5.5rem;
+  border: 1px solid rgba(244, 230, 179, 0.12);
+  border-radius: 1.25rem;
+  background: rgba(255, 255, 255, 0.03);
+  padding: 1rem 1.1rem;
+  transition: border-color 0.25s ease, transform 0.25s ease, background 0.25s ease;
+}
+
+.contact-card:hover,
+.contact-card:focus-within {
+  border-color: rgba(199, 161, 90, 0.45);
+  background: rgba(199, 161, 90, 0.06);
+  transform: translateY(-2px);
+}
+
+.social-link {
+  display: inline-flex;
+  min-height: 2.75rem;
+  align-items: center;
+  padding: 0.35rem 0.15rem;
+  transition: color 0.25s ease;
+}
+
+.social-link:hover {
+  color: #f4e6b3;
+}
+
+@media (max-width: 767px) {
+  .timeline-card {
+    grid-template-columns: 1.35rem minmax(0, 1fr);
+    column-gap: 0.85rem;
+  }
+
+  .timeline-marker {
+    display: flex;
+    grid-row: 1 / span 2;
+    align-self: stretch;
+    justify-content: center;
+    padding-top: 0.4rem;
+    position: relative;
+  }
+
+  .timeline-meta,
+  .timeline-body {
+    grid-column: 2;
+  }
+
+  .timeline-period {
+    white-space: normal;
+  }
+}
+
+@media (min-width: 768px) {
+  .timeline {
+    gap: 1.5rem;
+  }
+
+  .timeline-card {
+    grid-template-columns: 14.5rem 1.8rem minmax(0, 1fr);
+    align-items: start;
+    gap: 1.15rem;
+    padding: 1.5rem 1.6rem;
+  }
+
+  .timeline-meta {
+    order: 1;
+    padding-top: 0.2rem;
+    text-align: right;
+  }
+
+  .timeline-marker {
+    order: 2;
+    display: flex;
+    align-self: stretch;
+    justify-content: center;
+    padding-top: 0.45rem;
+    position: relative;
+  }
+
+  .timeline-body {
+    order: 3;
+  }
+}
+
+.timeline,
+.timeline-item,
+.timeline-item .reveal,
+.timeline-card {
+  overflow: visible;
+}
+
+.timeline-marker::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: -3.4rem;
+  bottom: -5.2rem;
+  width: 1px;
+  background: linear-gradient(180deg, rgba(199, 161, 90, 0.95), rgba(199, 161, 90, 0.35));
+  transform: translateX(-50%);
+}
+
+.timeline-item:first-child .timeline-marker::before {
+  top: 0.85rem;
+}
+
+.timeline-item:last-child .timeline-marker::before {
+  bottom: calc(100% - 0.9rem);
 }
 
 .reveal {
@@ -503,7 +669,9 @@ img {
   .hero-copy,
   .hero-actions,
   .hero-socials,
-  .hero-panel {
+  .hero-panel,
+  .timeline-dot,
+  .contact-card {
     opacity: 1 !important;
     transform: none !important;
   }

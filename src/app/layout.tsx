@@ -18,21 +18,55 @@ const display = Cormorant_Garamond({
   weight: ["500", "600", "700"],
 });
 
+const title = "Sahil Raj Malla | HR Leader, People & Culture & Pioneer";
+const description =
+  "Sahil Raj Malla is an HR leader and pioneer in Kathmandu specializing in talent acquisition, people operations, employee experience, organizational development and business leadership.";
+
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.sahilrajmalla.com.np"),
-  title: "Sahil Raj Malla | HR Leader, People & Culture & Pioneer",
-  description:
-    "Sahil Raj Malla is an HR leader and pioneer specializing in talent acquisition, people operations, employee experience, organizational development and business leadership.",
+  title: {
+    default: title,
+    template: "%s | Sahil Raj Malla",
+  },
+  description,
+  applicationName: "Sahil Raj Malla",
+  authors: [{ name: "Sahil Raj Malla", url: "https://www.sahilrajmalla.com.np" }],
+  creator: "Sahil Raj Malla",
+  publisher: "Sahil Raj Malla",
+  keywords: [
+    "Sahil Raj Malla",
+    "HR Leader",
+    "People and Culture",
+    "Talent Acquisition",
+    "Technical Recruiter",
+    "Pioneer",
+    "Kathmandu",
+    "Nepal",
+  ],
   alternates: {
     canonical: "/",
   },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+      "max-video-preview": -1,
+    },
+  },
   openGraph: {
-    title: "Sahil Raj Malla | HR Leader, People & Culture & Pioneer",
-    description:
-      "Sahil Raj Malla is an HR leader and pioneer specializing in talent acquisition, people operations, employee experience, organizational development and business leadership.",
+    title,
+    description,
     url: "https://www.sahilrajmalla.com.np",
     siteName: "Sahil Raj Malla",
-    type: "website",
+    locale: "en_US",
+    type: "profile",
+    firstName: "Sahil",
+    lastName: "Malla",
+    username: "sahilrajmalla",
     images: [
       {
         url: "/og-image.png",
@@ -44,9 +78,8 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Sahil Raj Malla | HR Leader, People & Culture & Pioneer",
-    description:
-      "HR leader and pioneer specializing in talent acquisition, people operations, employee experience, organizational development and business leadership.",
+    title,
+    description,
     images: ["/og-image.png"],
   },
   icons: {
@@ -59,10 +92,13 @@ export const metadata: Metadata = {
     shortcut: "/favicon.ico",
     apple: [{ url: "/apple-touch-icon.png", sizes: "180x180", type: "image/png" }],
   },
+  category: "portfolio",
 };
 
 export const viewport: Viewport = {
   themeColor: "#070706",
+  width: "device-width",
+  initialScale: 1,
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

@@ -21,9 +21,16 @@ export function Reveal({ children, className = "", delay = 0 }: RevealProps) {
       return;
     }
 
-    node.classList.add("reveal-ready");
-
     const show = () => node.classList.add("is-visible");
+    const rect = node.getBoundingClientRect();
+    const alreadyVisible = rect.top < window.innerHeight * 0.92 && rect.bottom > 0;
+
+    if (alreadyVisible) {
+      show();
+      return;
+    }
+
+    node.classList.add("reveal-ready");
 
     const observer = new IntersectionObserver(
       ([entry]) => {
@@ -32,19 +39,17 @@ export function Reveal({ children, className = "", delay = 0 }: RevealProps) {
           observer.disconnect();
         }
       },
-      // threshold 0 so tall sections still reveal as soon as any part enters view
-      { threshold: 0, rootMargin: "0px 0px -4% 0px" },
+      { threshold: 0.08, rootMargin: "0px 0px 12% 0px" },
     );
 
     observer.observe(node);
 
-    // If this block is already on screen and the observer misses it, show it anyway.
     const fallback = window.setTimeout(() => {
-      const rect = node.getBoundingClientRect();
-      if (rect.top < window.innerHeight + 80 && rect.bottom > 0) {
+      const current = node.getBoundingClientRect();
+      if (current.top < window.innerHeight + 120 && current.bottom > -40) {
         show();
       }
-    }, 900);
+    }, 700);
 
     return () => {
       observer.disconnect();

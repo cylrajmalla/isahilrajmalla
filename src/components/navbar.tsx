@@ -19,15 +19,29 @@ export function Navbar() {
   }, []);
 
   useEffect(() => {
-    const ids = profile.navItems.map((item) => item.href.replace("#", ""));
+    const sections = [
+      { id: "home", nav: "#home" },
+      { id: "about", nav: "#about" },
+      { id: "journey", nav: "#journey" },
+      { id: "hr-leadership", nav: "#hr-leadership" },
+      { id: "earlier-career", nav: "#journey" },
+      { id: "entrepreneurship", nav: "#entrepreneurship" },
+      { id: "ventures", nav: "#entrepreneurship" },
+      { id: "philosophy", nav: "#entrepreneurship" },
+      { id: "expertise", nav: "#expertise" },
+      { id: "education", nav: "#expertise" },
+      { id: "certification", nav: "#expertise" },
+      { id: "achievements", nav: "#expertise" },
+      { id: "contact", nav: "#contact" },
+    ];
 
     const updateActive = () => {
       let current = "#home";
-      for (const id of ids) {
-        const section = document.getElementById(id);
-        if (!section) continue;
-        if (section.getBoundingClientRect().top <= 140) {
-          current = `#${id}`;
+      for (const section of sections) {
+        const node = document.getElementById(section.id);
+        if (!node) continue;
+        if (node.getBoundingClientRect().top <= 140) {
+          current = section.nav;
         }
       }
       setActive(current);
@@ -49,11 +63,20 @@ export function Navbar() {
     };
   }, [open]);
 
+  useEffect(() => {
+    if (!open) return;
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setOpen(false);
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [open]);
+
   return (
     <header className={`nav-shell ${scrolled ? "is-scrolled" : ""}`}>
       <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-3.5 sm:px-6 lg:px-8">
-        <Link href="#home" className="flex items-center gap-3" onClick={() => setOpen(false)}>
-          <BrandMark size={42} className="ring-1 ring-[#C7A15A]/40" />
+        <Link href="#home" className="flex min-h-11 items-center gap-3" onClick={() => setOpen(false)}>
+          <BrandMark size={42} alt="Illustrated portrait of Sahil Raj Malla" className="ring-1 ring-[#C7A15A]/40" />
           <span className="text-xs font-semibold uppercase tracking-[0.24em] text-white sm:text-sm">
             {profile.name}
           </span>
@@ -64,6 +87,7 @@ export function Navbar() {
             <Link
               key={item.href}
               href={item.href}
+              aria-current={active === item.href ? "true" : undefined}
               className={`nav-link text-sm ${active === item.href ? "is-active" : ""}`}
             >
               {item.label}
@@ -71,8 +95,15 @@ export function Navbar() {
           ))}
         </nav>
 
-        <div className="hidden lg:block">
-          <a href="#contact" className="btn btn-ghost px-5 py-2.5 text-sm">
+        <div className="hidden items-center gap-3 lg:flex">
+          <a
+            href={profile.resume.href}
+            download={profile.resume.downloadName}
+            className="btn btn-ghost px-5 py-2.5 text-sm"
+          >
+            Download CV
+          </a>
+          <a href="#contact" className="btn btn-gold px-5 py-2.5 text-sm">
             Let&apos;s Connect
           </a>
         </div>
@@ -107,12 +138,21 @@ export function Navbar() {
               <Link
                 key={item.href}
                 href={item.href}
+                aria-current={active === item.href ? "true" : undefined}
                 className="rounded-2xl px-3 py-3 text-base text-zinc-200 transition hover:bg-white/5 hover:text-[#F4E6B3]"
                 onClick={() => setOpen(false)}
               >
                 {item.label}
               </Link>
             ))}
+            <a
+              href={profile.resume.href}
+              download={profile.resume.downloadName}
+              className="btn btn-ghost mt-2"
+              onClick={() => setOpen(false)}
+            >
+              Download CV
+            </a>
             <a
               href="#contact"
               className="btn btn-gold mt-2"

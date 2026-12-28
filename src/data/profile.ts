@@ -75,9 +75,15 @@ export const profile = {
     github: "https://github.com/cylrajmalla",
     website: "https://www.sahilrajmalla.com.np",
     phone: "+977-9801260669",
+    phoneHref: "tel:+9779801260669",
     location: "Kathmandu, Nepal",
     goodAsGold: "https://www.goodasgoldtech.com",
     laskus: "https://www.laskus.ai",
+  },
+  resume: {
+    href: "/Sahil-Raj-Malla-CV.pdf",
+    downloadName: "Sahil-Raj-Malla-CV.pdf",
+    legacyHref: "/resume.pdf",
   },
   achievements: [
     { value: "7+", label: "Years of HR experience" },
@@ -254,7 +260,7 @@ export const profile = {
     {
       company: "Kumari Job",
       role: "Program Coordinator / Tech Recruiter",
-      period: "October 2020 – December 2022",
+      period: "October 2020 – December 2021",
       summary:
         "Designed and launched software development training programs while supporting tech recruitment, placement pipelines and training operations.",
       highlights: [
@@ -277,19 +283,6 @@ export const profile = {
       highlights: ["Electronic Cheque Clearing", "Cash Department", "Loan Department"],
     },
     {
-      company: "Alpha Saving and Credit Co-operative Pvt. Ltd.",
-      role: "Accountant & Office Assistant",
-      period: "June 2011 – August 2015",
-      summary: "Career progression from Marketing Representative to Office Assistant to Accountant, supporting administrative and financial operations.",
-      highlights: [
-        "Financial reporting",
-        "Audit coordination",
-        "Cash reporting",
-        "Program management policies",
-        "Administrative operations",
-      ],
-    },
-    {
       company: "Freelancer.com",
       role: "Professional Freelancer",
       period: "January 2015 – July 2019",
@@ -300,6 +293,19 @@ export const profile = {
         "Data Entry",
         "Blog Posting",
         "Content Writing",
+      ],
+    },
+    {
+      company: "Alpha Saving and Credit Co-operative Pvt. Ltd.",
+      role: "Accountant & Office Assistant",
+      period: "June 2011 – August 2015",
+      summary: "Career progression from Marketing Representative to Office Assistant to Accountant, supporting administrative and financial operations.",
+      highlights: [
+        "Financial reporting",
+        "Audit coordination",
+        "Cash reporting",
+        "Program management policies",
+        "Administrative operations",
       ],
     },
   ],
