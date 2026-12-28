@@ -68,7 +68,7 @@ export function AchievementStats({ items }: AchievementStatsProps) {
       {items.map((item) => (
         <div
           key={item.label}
-          className="lift-card panel rounded-2xl p-6 text-center"
+          className="stat-card lift-card panel rounded-2xl p-6 text-center"
         >
           <AnimatedValue value={item.value} />
           <p className="mt-3 text-sm leading-6 text-zinc-300">{item.label}</p>

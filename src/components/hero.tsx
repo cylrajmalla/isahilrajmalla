@@ -11,8 +11,13 @@ export function Hero() {
             {profile.subheadline}
           </p>
           <h1 className="hero-title mt-6 max-w-4xl font-[family-name:var(--font-display)] text-5xl font-semibold tracking-[-0.04em] text-white sm:text-6xl lg:text-8xl">
-            <span>{profile.name}</span>
+            {profile.name.split(" ").map((word, index) => (
+              <span key={word} className="hero-word" style={{ animationDelay: `${0.12 + index * 0.12}s` }}>
+                {word}
+              </span>
+            ))}
           </h1>
+          <span className="hero-rule" aria-hidden="true" />
           <p className="hero-role mt-5 text-xl font-medium text-[#E7D7A3] sm:text-2xl">
             {profile.headline}
           </p>
@@ -31,28 +36,28 @@ export function Hero() {
             </div>
           </TiltCard>
 
-          <div className="lift-card panel mt-6 rounded-[1.6rem] p-6">
+          <div className="hero-profile lift-card panel mt-6 rounded-[1.6rem] p-6">
             <p className="text-xs font-semibold uppercase tracking-[0.28em] text-[#D9BC73]">
               Executive Profile
             </p>
-            <div className="mt-5 space-y-4 text-sm text-zinc-300">
-              <div className="flex items-center justify-between border-b border-white/10 pb-3">
-                <span>Focus</span>
-                <span className="font-medium text-white">People & Business</span>
+            <dl className="mt-5 space-y-4 text-sm text-zinc-300">
+              <div className="hero-profile-row flex items-center justify-between border-b border-white/10 pb-3">
+                <dt>Focus</dt>
+                <dd className="font-medium text-white">People & Business</dd>
               </div>
-              <div className="flex items-center justify-between border-b border-white/10 pb-3">
-                <span>Experience</span>
-                <span className="font-medium text-white">7+ years</span>
+              <div className="hero-profile-row flex items-center justify-between border-b border-white/10 pb-3">
+                <dt>Experience</dt>
+                <dd className="font-medium text-white">7+ years</dd>
               </div>
-              <div className="flex items-center justify-between border-b border-white/10 pb-3">
-                <span>Leadership</span>
-                <span className="font-medium text-white">HR + Pioneering</span>
+              <div className="hero-profile-row flex items-center justify-between border-b border-white/10 pb-3">
+                <dt>Leadership</dt>
+                <dd className="font-medium text-white">HR + Pioneering</dd>
               </div>
-              <div className="flex items-center justify-between">
-                <span>Location</span>
-                <span className="font-medium text-white">Kathmandu, Nepal</span>
+              <div className="hero-profile-row flex items-center justify-between">
+                <dt>Location</dt>
+                <dd className="font-medium text-white">Kathmandu, Nepal</dd>
               </div>
-            </div>
+            </dl>
           </div>
         </div>
 
@@ -64,28 +69,35 @@ export function Hero() {
             {profile.overview}
           </p>
 
-          <div className="hero-actions mt-8 flex flex-col gap-4 sm:flex-row">
+          <div className="hero-actions mt-8 flex flex-col gap-4 sm:flex-row sm:flex-wrap">
             <a href="#journey" className="btn btn-gold">
               Explore My Journey
             </a>
             <a
+              href={profile.resume.href}
+              download={profile.resume.downloadName}
+              className="btn btn-ghost"
+            >
+              Download CV
+            </a>
+            <a
               href={profile.contact.linkedin}
               target="_blank"
-              rel="noreferrer"
+              rel="noopener noreferrer"
               className="btn btn-ghost"
             >
               Connect on LinkedIn
             </a>
           </div>
 
-          <div className="hero-socials mt-8 flex flex-wrap items-center gap-5 text-sm text-zinc-300">
+          <div className="hero-socials mt-8 flex flex-wrap items-center gap-3 text-sm text-zinc-300">
             {profile.socialLinks.map((link) => (
               <a
                 key={link.label}
                 href={link.href}
                 target={link.href.startsWith("http") ? "_blank" : undefined}
-                rel={link.href.startsWith("http") ? "noreferrer" : undefined}
-                className="transition hover:text-[#F4E6B3]"
+                rel={link.href.startsWith("http") ? "noopener noreferrer" : undefined}
+                className="social-link"
               >
                 {link.label}
               </a>

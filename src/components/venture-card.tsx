@@ -23,17 +23,15 @@ export function VentureCard({ venture }: VentureCardProps) {
         <a
           href={venture.website}
           target="_blank"
-          rel="noreferrer"
-          className="mt-6 inline-flex items-center text-sm font-medium text-[#F4E6B3] transition group-hover:translate-x-1 group-hover:text-[#F8E7B8]"
+          rel="noopener noreferrer"
+          className="mt-6 inline-flex min-h-11 items-center text-sm font-medium text-[#F4E6B3] transition group-hover:translate-x-1 group-hover:text-[#F8E7B8]"
         >
           View Venture
           <span aria-hidden="true" className="ml-2">
             →
           </span>
         </a>
-      ) : (
-        <span className="mt-6 inline-flex items-center text-sm text-zinc-500">Website not listed</span>
-      )}
+      ) : null}
     </article>
   );
 }

@@ -14,27 +14,79 @@ import { profile } from "@/data/profile";
 
 const structuredData = {
   "@context": "https://schema.org",
-  "@type": "Person",
-  name: "Sahil Raj Malla",
-  jobTitle: "HR Leader, People & Culture, Talent Acquisition, Pioneer",
-  description:
-    "HR leader and pioneer specializing in talent acquisition, people operations, employee experience, organizational development and business leadership.",
-  url: "https://www.sahilrajmalla.com.np",
-  image: "https://www.sahilrajmalla.com.np/portrait.png",
-  email: "mailto:sahilrajmalla@gmail.com",
-  telephone: "+977-9801260669",
-  address: {
-    "@type": "PostalAddress",
-    addressLocality: "Kathmandu",
-    addressCountry: "Nepal",
-  },
-  sameAs: [
-    "https://www.linkedin.com/in/sahilrajmalla/",
-    "https://github.com/cylrajmalla",
-    "https://www.goodasgoldtech.com",
-    "https://www.laskus.ai",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://www.sahilrajmalla.com.np/#website",
+      url: "https://www.sahilrajmalla.com.np",
+      name: "Sahil Raj Malla",
+      description:
+        "Personal portfolio of Sahil Raj Malla, HR leader and pioneer in Kathmandu, Nepal.",
+      inLanguage: "en",
+      publisher: { "@id": "https://www.sahilrajmalla.com.np/#person" },
+    },
+    {
+      "@type": "ProfilePage",
+      "@id": "https://www.sahilrajmalla.com.np/#profile",
+      url: "https://www.sahilrajmalla.com.np",
+      name: "Sahil Raj Malla | HR Leader, People & Culture & Pioneer",
+      isPartOf: { "@id": "https://www.sahilrajmalla.com.np/#website" },
+      about: { "@id": "https://www.sahilrajmalla.com.np/#person" },
+      mainEntity: { "@id": "https://www.sahilrajmalla.com.np/#person" },
+    },
+    {
+      "@type": "Person",
+      "@id": "https://www.sahilrajmalla.com.np/#person",
+      name: "Sahil Raj Malla",
+      jobTitle: "HR Leader, People & Culture, Talent Acquisition, Pioneer",
+      description:
+        "HR leader and pioneer specializing in talent acquisition, people operations, employee experience, organizational development and business leadership.",
+      url: "https://www.sahilrajmalla.com.np",
+      image: "https://www.sahilrajmalla.com.np/portrait.png",
+      email: "sahilrajmalla@gmail.com",
+      telephone: "+977-9801260669",
+      address: {
+        "@type": "PostalAddress",
+        addressLocality: "Kathmandu",
+        addressCountry: "NP",
+      },
+      worksFor: {
+        "@type": "Organization",
+        name: "CodingMountain",
+      },
+      alumniOf: [
+        {
+          "@type": "CollegeOrUniversity",
+          name: "Imperial Business College, Kathmandu",
+        },
+        {
+          "@type": "CollegeOrUniversity",
+          name: "Khwopa College",
+        },
+      ],
+      hasCredential: {
+        "@type": "EducationalOccupationalCredential",
+        name: "Advanced Search Engine Optimization",
+        credentialCategory: "certification",
+      },
+      sameAs: [
+        "https://www.linkedin.com/in/sahilrajmalla/",
+        "https://github.com/cylrajmalla",
+        "https://www.goodasgoldtech.com",
+        "https://www.laskus.ai",
+      ],
+    },
   ],
 };
+
+const contactItems = [
+  { label: "Email", value: profile.contact.email, href: `mailto:${profile.contact.email}` },
+  { label: "Phone", value: profile.contact.phone, href: profile.contact.phoneHref },
+  { label: "LinkedIn", value: "linkedin.com/in/sahilrajmalla", href: profile.contact.linkedin },
+  { label: "GitHub", value: "github.com/cylrajmalla", href: profile.contact.github },
+  { label: "Website", value: "www.sahilrajmalla.com.np", href: profile.contact.website },
+  { label: "Location", value: profile.contact.location },
+];
 
 export default function Home() {
   return (
@@ -52,8 +104,8 @@ export default function Home() {
         </a>
         <Navbar />
 
-        <main id="home">
-          <div id="main-content">
+        <main id="main-content">
+          <div id="home">
             <Hero />
           </div>
 
@@ -67,8 +119,8 @@ export default function Home() {
             </Reveal>
 
             <div className="mt-12 grid gap-8 lg:grid-cols-[1.1fr_0.9fr]">
-              <Reveal>
-                <div className="lift-card panel rounded-3xl p-8">
+              <Reveal variant="left">
+                <div className="lift-card panel h-full rounded-3xl p-8">
                   <p className="text-lg leading-8 text-zinc-200">{profile.summary}</p>
                   <p className="mt-6 text-xl font-medium leading-8 text-[#F4E6B3]">
                     He understands the employee, the organization, and the business owner.
@@ -76,8 +128,8 @@ export default function Home() {
                 </div>
               </Reveal>
 
-              <Reveal delay={120}>
-                <div className="lift-card rounded-3xl border border-[#C7A15A]/20 bg-[#11100e] p-8">
+              <Reveal delay={120} variant="right">
+                <div className="lift-card flex h-full flex-col justify-center rounded-3xl border border-[#C7A15A]/20 bg-[#11100e] p-8">
                   <div className="mb-6 flex justify-center lg:justify-start">
                     <BrandMark
                       size={112}
@@ -137,7 +189,7 @@ export default function Home() {
             </div>
           </section>
 
-          <section className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8">
+          <section id="earlier-career" className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8">
             <Reveal>
               <SectionHeading
                 eyebrow="Career Timeline"
@@ -189,7 +241,7 @@ export default function Home() {
             </div>
           </section>
 
-          <section className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8">
+          <section id="ventures" className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8">
             <Reveal>
               <SectionHeading
                 eyebrow="Selected Ventures"
@@ -206,7 +258,7 @@ export default function Home() {
             </div>
           </section>
 
-          <section className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8">
+          <section id="philosophy" className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8">
             <Reveal>
               <SectionHeading eyebrow="Leadership Philosophy" title="How I Lead" />
             </Reveal>
@@ -235,7 +287,7 @@ export default function Home() {
             </Reveal>
 
             <div className="mt-12 grid gap-6 lg:grid-cols-[1fr_180px_1fr] lg:items-center">
-              <Reveal>
+              <Reveal variant="left">
                 <div className="lift-card panel rounded-3xl p-8">
                   <p className="text-xs font-semibold uppercase tracking-[0.26em] text-[#C7A15A]">
                     HR Leader
@@ -248,7 +300,7 @@ export default function Home() {
                 </div>
               </Reveal>
 
-              <Reveal delay={80}>
+              <Reveal delay={80} variant="scale">
                 <div className="flex items-center justify-center">
                   <div className="rounded-full border border-[#C7A15A]/60 bg-[#C7A15A]/10 px-6 py-4 text-center text-xl font-semibold text-[#F4E6B3]">
                     Sahil Raj Malla
@@ -256,7 +308,7 @@ export default function Home() {
                 </div>
               </Reveal>
 
-              <Reveal delay={140}>
+              <Reveal delay={140} variant="right">
                 <div className="lift-card panel rounded-3xl p-8">
                   <p className="text-xs font-semibold uppercase tracking-[0.26em] text-[#C7A15A]">
                     Pioneer
@@ -290,7 +342,7 @@ export default function Home() {
             </div>
           </section>
 
-          <section className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8">
+          <section id="education" className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8">
             <Reveal>
               <SectionHeading eyebrow="Education" title="Learning across business, technology, and management." />
             </Reveal>
@@ -315,10 +367,14 @@ export default function Home() {
             </div>
           </section>
 
-          <section className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8">
+          <section id="certification" className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8">
             <Reveal>
-              <SectionHeading eyebrow="Certification" title="Advanced Search Engine Optimization" />
-              <div className="lift-card panel mt-10 max-w-xl rounded-3xl p-6">
+              <SectionHeading
+                eyebrow="Certification"
+                title="Continued professional learning"
+                description="A credential that supports digital visibility alongside HR and business leadership."
+              />
+              <div className="lift-card panel mt-10 rounded-3xl p-6 md:p-8">
                 <p className="text-xs font-semibold uppercase tracking-[0.26em] text-[#C7A15A]">
                   Certification
                 </p>
@@ -329,7 +385,7 @@ export default function Home() {
             </Reveal>
           </section>
 
-          <section className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8">
+          <section id="achievements" className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8">
             <Reveal>
               <SectionHeading
                 eyebrow="Featured Achievements"
@@ -353,53 +409,27 @@ export default function Home() {
                   description="Whether you're looking for an experienced HR leader, a talent acquisition partner, a people strategy professional, or a business conversation, I'd be glad to connect."
                 />
 
-                <div className="mt-12 grid gap-8 lg:grid-cols-[1.2fr_0.8fr]">
-                  <div className="space-y-5 text-base text-zinc-200">
-                    <p>
-                      <span className="font-medium text-white">Email:</span>{" "}
-                      <a href={`mailto:${profile.contact.email}`} className="text-[#F4E6B3] hover:text-[#F8E7B8]">
-                        {profile.contact.email}
-                      </a>
-                    </p>
-                    <p>
-                      <span className="font-medium text-white">LinkedIn:</span>{" "}
-                      <a
-                        href={profile.contact.linkedin}
-                        target="_blank"
-                        rel="noreferrer"
-                        className="text-[#F4E6B3] hover:text-[#F8E7B8]"
-                      >
-                        {profile.contact.linkedin}
-                      </a>
-                    </p>
-                    <p>
-                      <span className="font-medium text-white">GitHub:</span>{" "}
-                      <a
-                        href={profile.contact.github}
-                        target="_blank"
-                        rel="noreferrer"
-                        className="text-[#F4E6B3] hover:text-[#F8E7B8]"
-                      >
-                        {profile.contact.github}
-                      </a>
-                    </p>
-                    <p>
-                      <span className="font-medium text-white">Website:</span>{" "}
-                      <a
-                        href={profile.contact.website}
-                        target="_blank"
-                        rel="noreferrer"
-                        className="text-[#F4E6B3] hover:text-[#F8E7B8]"
-                      >
-                        {profile.contact.website}
-                      </a>
-                    </p>
-                    <p>
-                      <span className="font-medium text-white">Phone:</span> {profile.contact.phone}
-                    </p>
-                    <p>
-                      <span className="font-medium text-white">Location:</span> {profile.contact.location}
-                    </p>
+                <div className="mt-12 grid gap-8 lg:grid-cols-[1.15fr_0.85fr]">
+                  <div className="grid gap-3 sm:grid-cols-2">
+                    {contactItems.map((item) => (
+                      <div key={item.label} className="contact-card">
+                        <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[#C7A15A]">
+                          {item.label}
+                        </p>
+                        {item.href ? (
+                          <a
+                            href={item.href}
+                            target={item.href.startsWith("http") ? "_blank" : undefined}
+                            rel={item.href.startsWith("http") ? "noopener noreferrer" : undefined}
+                            className="mt-2 inline-flex min-h-11 items-center break-all text-base text-[#F4E6B3] hover:text-[#F8E7B8]"
+                          >
+                            {item.value}
+                          </a>
+                        ) : (
+                          <p className="mt-2 text-base text-zinc-200">{item.value}</p>
+                        )}
+                      </div>
+                    ))}
                   </div>
 
                   <div className="space-y-5 text-base text-zinc-200">
@@ -408,22 +438,32 @@ export default function Home() {
                       <a
                         href={profile.contact.goodAsGold}
                         target="_blank"
-                        rel="noreferrer"
-                        className="block text-[#F4E6B3] hover:text-[#F8E7B8]"
+                        rel="noopener noreferrer"
+                        className="contact-card block"
                       >
-                        {profile.contact.goodAsGold}
+                        <span className="text-xs font-semibold uppercase tracking-[0.22em] text-[#C7A15A]">
+                          Good As Gold
+                        </span>
+                        <span className="mt-2 block text-[#F4E6B3]">www.goodasgoldtech.com</span>
                       </a>
                       <a
                         href={profile.contact.laskus}
                         target="_blank"
-                        rel="noreferrer"
-                        className="block text-[#F4E6B3] hover:text-[#F8E7B8]"
+                        rel="noopener noreferrer"
+                        className="contact-card block"
                       >
-                        {profile.contact.laskus}
+                        <span className="text-xs font-semibold uppercase tracking-[0.22em] text-[#C7A15A]">
+                          Laskus AI
+                        </span>
+                        <span className="mt-2 block text-[#F4E6B3]">www.laskus.ai</span>
                       </a>
                     </div>
-                    <a href="/resume.pdf" className="btn btn-ghost mt-6">
-                      Download Résumé
+                    <a
+                      href={profile.resume.href}
+                      download={profile.resume.downloadName}
+                      className="btn btn-gold mt-2"
+                    >
+                      Download CV
                     </a>
                   </div>
                 </div>
